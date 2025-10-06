@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Route Map</title>
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        
+        body {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .back-button {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            z-index: 1000;
+            background-color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+        }
+        
+        .back-button svg {
+            width: 18px;
+            height: 18px;
+            stroke: #333;
+            stroke-width: 2;
+        }
+        
+        #map {
+            flex: 1;
+            width: 100%;
+            background-color: #f0f0f0;
+        }
+        
+        .route-container {
+            background-color: #2d3748;
+            color: white;
+            overflow-y: auto;
+            max-height: 60vh;
+        }
+        
+        .route-header {
+            padding: 15px 20px;
+            font-size: 16px;
+            font-weight: bold;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .route-stops {
+            padding: 10px 0;
+        }
+        
+        .stop {
+            display: flex;
+            align-items: center;
+            padding: 10px 20px;
+        }
+        
+        .stop-indicator {
+            position: relative;
+            margin-right: 15px;
+        }
+        
+        .stop-dot {
+            width: 12px;
+            height: 12px;
+            background-color: white;
+            border-radius: 50%;
+            z-index: 2;
+        }
+        
+        .stop-line {
+            position: absolute;
+            width: 2px;
+            background-color: white;
+            top: 12px;
+            left: 5px;
+            bottom: -30px;
+            z-index: 1;
+        }
+        
+        .stop:last-child .stop-line {
+            display: none;
+        }
+        
+        .stop-name {
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+   <a href="C:\Users\udith\OneDrive\Desktop\yasigo\Routes.html"> <div class="back-button">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 18l-6-6 6-6"/>
+        </svg>
+    </div></a>
+    
+    <div id="map"></div>
+    
+    <div class="route-container">
+        <div class="route-header">Route 8</div>
+        <div class="route-stops">
+            <div class="stop">
+                <div class="stop-indicator">
+                    <div class="stop-dot"></div>
+                    <div class="stop-line"></div>
+                </div>
+                <div class="stop-name">Maduravoyal</div>
+            </div>
+            <div class="stop">
+                <div class="stop-indicator">
+                    <div class="stop-dot"></div>
+                    <div class="stop-line"></div>
+                </div>
+                <div class="stop-name">Vanagaram</div>
+            </div>
+            <div class="stop">
+                <div class="stop-indicator">
+                    <div class="stop-dot"></div>
+                    <div class="stop-line"></div>
+                </div>
+                <div class="stop-name">Velappanchavadi</div>
+            </div>
+            <div class="stop">
+                <div class="stop-indicator">
+                    <div class="stop-dot"></div>
+                    <div class="stop-line"></div>
+                </div>
+                <div class="stop-name">Iyyappanthangal</div>
+            </div>
+            <div class="stop">
+                <div class="stop-indicator">
+                    <div class="stop-dot"></div>
+                    <div class="stop-line"></div>
+                </div>
+                <div class="stop-name">Porur</div>
+            </div>
+            <div class="stop">
+                <div class="stop-indicator">
+                    <div class="stop-dot"></div>
+                    <div class="stop-line"></div>
+                </div>
+                <div class="stop-name">Ramapuram</div>
+            </div>
+            <div class="stop">
+                <div class="stop-indicator">
+                    <div class="stop-dot"></div>
+                    <div class="stop-line"></div>
+                </div>
+                <div class="stop-name">Guindy</div>
+            </div>
+            <div class="stop">
+                <div class="stop-indicator">
+                    <div class="stop-dot"></div>
+                    <div class="stop-line"></div>
+                </div>
+                <div class="stop-name">Vanuvampet</div>
+            </div>
+            <div class="stop">
+                <div class="stop-indicator">
+                    <div class="stop-dot"></div>
+                    <div class="stop-line"></div>
+                </div>
+                <div class="stop-name">Madipakkam</div>
+            </div>
+            <div class="stop">
+                <div class="stop-indicator">
+                    <div class="stop-dot"></div>
+                    <div class="stop-line"></div>
+                </div>
+                <div class="stop-name">Keelkattalai</div>
+            </div>
+            <div class="stop">
+                <div class="stop-indicator">
+                    <div class="stop-dot"></div>
+                    <div class="stop-line"></div>
+                </div>
+                <div class="stop-name">Kovilambakkam</div>
+            </div>
+            <div class="stop">
+                <div class="stop-indicator">
+                    <div class="stop-dot"></div>
+                    <div class="stop-line"></div>
+                </div>
+                <div class="stop-name">Medavakkam</div>
+            </div> <div class="stop">
+                <div class="stop-indicator">
+                    <div class="stop-dot"></div>
+                    <div class="stop-line"></div>
+                </div>
+                <div class="stop-name">Sithalapakkam</div>
+            </div>
+            <div class="stop">
+                <div class="stop-indicator">
+                    <div class="stop-dot"></div>
+                    <div class="stop-line"></div>
+                </div>
+                <div class="stop-name">Agni College Of Technology, Thalambur</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize the map centered on Chennai (where these locations appear to be)
+            const map = L.map('map', {
+                zoomControl: false  // Hide the default zoom controls
+            }).setView([13.0827, 80.2707], 12);
+            
+            // Add OpenStreetMap tiles with grayscale style
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+            }).addTo(map);
+            
+            // Define the route stops with coordinates
+            // Note: These are approximate coordinates for Chennai locations
+            const stops = [
+                { name: "Maduravoyal", lat: 13.0656, lng: 80.1608 },
+                { name: "Vanagaram", lat: 13.0576, lng: 80.1545 },
+                { name: "Velappanchavadi", lat: 13.0585, lng: 80.1355 },
+                { name: "Iyyappanthangal", lat: 13.0381, lng: 80.1354 },
+                { name: "Porur", lat: 13.0382, lng: 80.1565 },
+                { name: "Ramapuram", lat: 13.0317, lng: 80.1817 },
+                { name: "Guindy", lat: 13.0067, lng: 80.2206 },
+                { name: "Vanuvampet", lat: 12.9756, lng: 80.1966 },
+                { name: "Madipakkam", lat: 12.9647, lng: 80.1961 },
+                { name: "Keelkattalai", lat: 12.9566, lng: 80.1869 },
+                { name: "Kovilambakkam", lat: 12.9409, lng: 80.1851 },
+                { name: "Medavakkam", lat: 12.9200, lng: 80.1920 },
+                { name: "Sithalapakkam", lat: 12.8820, lng: 80.1925 },
+                { name: "Agni College Of Technology, Thalambur", lat: 12.8854, lng: 80.2081 }
+            ];
+            
+            // Add markers for each stop
+            stops.forEach(stop => {
+                L.marker([stop.lat, stop.lng])
+                    .addTo(map)
+                    .bindPopup(stop.name);
+            });
+            
+            // Create a polyline connecting all stops
+            const routePoints = stops.map(stop => [stop.lat, stop.lng]);
+            const routeLine = L.polyline(routePoints, {
+                color: '#2d3748',
+                weight: 5,
+                opacity: 0.7
+            }).addTo(map);
+            
+            // Fit the map to show all stops
+            map.fitBounds(routeLine.getBounds(), {
+                padding: [30, 30]
+            });
+            
+            // Add click event to stops in the list to center the map on that location
+            document.querySelectorAll('.stop').forEach((stopElement, index) => {
+                stopElement.addEventListener('click', function() {
+                    const stop = stops[index];
+                    map.setView([stop.lat, stop.lng], 15);
+                    
+                    // Highlight the selected stop
+                    document.querySelectorAll('.stop').forEach(el => {
+                        el.style.backgroundColor = 'transparent';
+                    });
+                    stopElement.style.backgroundColor = 'rgba(255, 255, 255, 0.1)';
+                });
+            });
+            
+            // Back button functionality
+            document.querySelector('.back-button').addEventListener('click', function() {
+                window.history.back();
+            });
+            
+            // Simulate a vehicle moving along the route (for real-time effect)
+            let currentPointIndex = 0;
+            const vehicleMarker = L.marker(routePoints[0], {
+                icon: L.divIcon({
+                    className: 'vehicle-icon',
+                    html: '<div style="background-color: #ff6b6b; width: 12px; height: 12px; border-radius: 50%; border: 2px solid white;"></div>',
+                    iconSize: [12, 12]
+                })
+            }).addTo(map);
+            
+            // Move the vehicle along the route every few seconds
+            function moveVehicle() {
+                currentPointIndex = (currentPointIndex + 1) % routePoints.length;
+                vehicleMarker.setLatLng(routePoints[currentPointIndex]);
+                
+                // Highlight the current stop in the list
+                document.querySelectorAll('.stop').forEach((el, i) => {
+                    if (i === currentPointIndex) {
+                        el.style.backgroundColor = 'rgba(255, 255, 255, 0.1)';
+                    } else {
+                        el.style.backgroundColor = 'transparent';
+                    }
+                });
+                
+                setTimeout(moveVehicle, 5000); // Move every 5 seconds
+            }
+            
+            // Start the vehicle movement
+            setTimeout(moveVehicle, 2000);
+        });
+    </script>
+</body>
+</html>

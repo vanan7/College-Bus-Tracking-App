@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enable Location</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background-color: white;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            height: 100vh;
+            max-height: 800px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .back-button {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #f5f5f5;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .back-button svg {
+            width: 24px;
+            height: 24px;
+            stroke: #333;
+        }
+
+        .location-icon-container {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background-color: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 32px;
+        }
+
+        .location-icon {
+            color: #6366f1;
+        }
+
+        .title {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 16px;
+            text-align: center;
+            line-height: 1.3;
+        }
+
+        .enable-button {
+            width: 100%;
+            padding: 16px;
+            background-color: #6366f1;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            margin-top: 32px;
+            text-transform: uppercase;
+        }
+
+        .enable-button:hover {
+            opacity: 0.9;
+        }
+
+        .location-status {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 14px;
+            color: #666;
+            display: none;
+        }
+
+        .coordinates {
+            margin-top: 10px;
+            font-family: monospace;
+            font-size: 12px;
+            color: #6366f1;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Back button -->
+       <a href="viewroutes.html"> <button class="back-button" id="backButton" aria-label="Go back">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 12H5"></path>
+                <path d="M12 19l-7-7 7-7"></path>
+            </svg>
+        </button></a>
+
+        <!-- Location icon -->
+        <div class="location-icon-container">
+            <div class="location-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+            </div>
+        </div>
+
+        <!-- Title -->
+        <h1 class="title">Enable your<br>Location</h1>
+
+        <!-- Enable button -->
+        <button id="enableButton" class="enable-button">Enable</button>
+
+        <!-- Location status (hidden by default) -->
+        <div id="locationStatus" class="location-status">
+            <div id="statusText">Waiting for location...</div>
+            <div id="coordinates" class="coordinates"></div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // DOM elements
+            const backButton = document.getElementById('backButton');
+            const enableButton = document.getElementById('enableButton');
+            const locationStatus = document.getElementById('locationStatus');
+            const statusText = document.getElementById('statusText');
+            const coordinates = document.getElementById('coordinates');
+            
+            // Watch ID for geolocation
+            let watchId = null;
+
+            // Function to request location
+            function requestLocation() {
+                if (navigator.geolocation) {
+                    // Show status
+                    locationStatus.style.display = 'block';
+                    statusText.textContent = 'Requesting location access...';
+                    
+                    // Start watching position (real-time updates)
+                    watchId = navigator.geolocation.watchPosition(
+                        function(position) {
+                            // Success callback
+                            const lat = position.coords.latitude.toFixed(6);
+                            const lng = position.coords.longitude.toFixed(6);
+                            const accuracy = position.coords.accuracy.toFixed(2);
+                            
+                            // Update status
+                            statusText.textContent = 'Location access granted!';
+                            coordinates.textContent = `Lat: ${lat}, Lng: ${lng} (±${accuracy}m)`;
+                            
+                            // Change button text
+                            enableButton.textContent = 'Location Enabled';
+                            enableButton.disabled = true;
+                            enableButton.style.backgroundColor = '#4CAF50';
+                        },
+                        function(error) {
+                            // Error callback
+                            console.error("Location error:", error.message);
+                            
+                            // Update status based on error
+                            switch(error.code) {
+                                case error.PERMISSION_DENIED:
+                                    statusText.textContent = 'Location access denied. Please enable in your browser settings.';
+                                    break;
+                                case error.POSITION_UNAVAILABLE:
+                                    statusText.textContent = 'Location information is unavailable.';
+                                    break;
+                                case error.TIMEOUT:
+                                    statusText.textContent = 'Location request timed out.';
+                                    break;
+                                default:
+                                    statusText.textContent = 'An unknown error occurred.';
+                            }
+                            
+                            coordinates.textContent = '';
+                        },
+                        {
+                            enableHighAccuracy: true,
+                            timeout: 10000,
+                            maximumAge: 0
+                        }
+                    );
+                } else {
+                    // Geolocation not supported
+                    locationStatus.style.display = 'block';
+                    statusText.textContent = 'Geolocation is not supported by this browser.';
+                }
+            }
+
+            // Function to reset location
+            function resetLocation() {
+                // Stop watching position if active
+                if (watchId !== null) {
+                    navigator.geolocation.clearWatch(watchId);
+                    watchId = null;
+                }
+                
+                // Reset UI
+                locationStatus.style.display = 'none';
+                enableButton.textContent = 'Enable';
+                enableButton.disabled = false;
+                enableButton.style.backgroundColor = '#6366f1';
+            }
+
+            // Event listeners
+            enableButton.addEventListener('click', requestLocation);
+            
+            backButton.addEventListener('click', function() {
+                // Reset location tracking
+                resetLocation();
+                
+                // In a real app, you might use history.back() here
+                alert('Back button clicked. In a real app, this would navigate back.');
+            });
+        });
+    </script>
+</body>
+</html>

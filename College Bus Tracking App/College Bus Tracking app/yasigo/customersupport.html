@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Help And Support</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+        }
+        
+        body {
+            background-color: white;
+            max-width: 450px;
+            margin: 0 auto;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .header {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            background-color: #e0e0e0;
+            justify-content: space-between;
+        }
+        
+        .header-left {
+            display: flex;
+            align-items: center;
+        }
+        
+        .back-button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            margin-right: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .title {
+            font-size: 18px;
+            font-weight: 500;
+            color: #1a1a1a;
+        }
+        
+        .search-button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+        }
+        
+        .content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 20px 0;
+        }
+        
+        .support-option {
+            padding: 15px;
+            background-color: #f5f5f5;
+            border-bottom: 1px solid #e0e0e0;
+            cursor: pointer;
+        }
+        
+        .support-option.active {
+            background-color: #e0e0e0;
+        }
+        
+        .support-option-text {
+            font-size: 16px;
+            color: #1a1a1a;
+        }
+        
+        .raise-ticket-button {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background-color: #ff5722;
+            border: none;
+            color: white;
+            font-size: 16px;
+            font-weight: 500;
+            text-align: center;
+            cursor: pointer;
+            margin-top: auto;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 100;
+        }
+        
+        .modal-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 400px;
+        }
+        
+        .modal-title {
+            font-size: 18px;
+            font-weight: 500;
+            margin-bottom: 15px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 14px;
+            color: #555;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #d9d9d9;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        
+        .form-textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #d9d9d9;
+            border-radius: 4px;
+            font-size: 14px;
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        .form-select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #d9d9d9;
+            border-radius: 4px;
+            font-size: 14px;
+            background-color: white;
+        }
+        
+        .modal-buttons {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .cancel-button {
+            padding: 8px 15px;
+            background-color: white;
+            border: 1px solid #d9d9d9;
+            border-radius: 4px;
+            color: #555;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        
+        .submit-button {
+            padding: 8px 15px;
+            background-color: #ff5722;
+            border: none;
+            border-radius: 4px;
+            color: white;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        
+        .success-notification {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #52c41a;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 4px;
+            font-size: 14px;
+            z-index: 200;
+            display: none;
+        }
+        
+        .search-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: white;
+            z-index: 100;
+        }
+        
+        .search-header {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            background-color: #e0e0e0;
+        }
+        
+        .search-input {
+            flex: 1;
+            padding: 8px 12px;
+            border: 1px solid #d9d9d9;
+            border-radius: 4px;
+            font-size: 14px;
+            margin: 0 10px;
+        }
+        
+        .search-results {
+            padding: 15px;
+        }
+        
+        .search-result-item {
+            padding: 10px 0;
+            border-bottom: 1px solid #f0f0f0;
+            cursor: pointer;
+        }
+        
+        .search-result-title {
+            font-size: 16px;
+            color: #1a1a1a;
+            margin-bottom: 5px;
+        }
+        
+        .search-result-description {
+            font-size: 14px;
+            color: #555;
+        }
+        
+        .support-detail {
+            display: none;
+            padding: 15px;
+        }
+        
+        .support-detail-title {
+            font-size: 18px;
+            font-weight: 500;
+            margin-bottom: 15px;
+        }
+        
+        .support-detail-content {
+            font-size: 14px;
+            color: #555;
+            line-height: 1.5;
+        }
+        
+        .support-detail-back {
+            display: inline-block;
+            margin-top: 20px;
+            color: #1890ff;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-left"><a href="account.html">
+            <button class="back-button" id="backButton">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M15 18L9 12L15 6" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button></a>
+            <h1 class="title">Help And Support</h1>
+        </div>
+        <button class="search-button" id="searchButton">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M11 19C15.4183 19 19 15.4183 19 11C19 6.58172 15.4183 3 11 3C6.58172 3 3 6.58172 3 11C3 15.4183 6.58172 19 11 19Z" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M21 21L16.65 16.65" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </button>
+    </div>
+    
+    <div class="content" id="mainContent">
+        <div class="support-option active" data-option="tracking">
+            <div class="support-option-text">Tracking a Bus</div>
+        </div>
+        <div class="support-option" data-option="service">
+            <div class="support-option-text">Bus Service Issues</div>
+        </div>
+    </div>
+    
+    <div class="support-detail" id="trackingDetail">
+        <h2 class="support-detail-title">Tracking a Bus</h2>
+        <div class="support-detail-content">
+            <p>To track a bus in real-time:</p>
+            <ol>
+                <li>Open the main screen of the app</li>
+                <li>Enter your route number or select from favorites</li>
+                <li>Tap on the bus icon on the map to see estimated arrival time</li>
+                <li>Enable notifications to get updates about your bus</li>
+            </ol>
+            <p>If you're experiencing issues with tracking, please make sure your GPS and internet connection are working properly.</p>
+        </div>
+        <div class="support-detail-back" id="trackingBackButton">Back to Support Options</div>
+    </div>
+    
+    <div class="support-detail" id="serviceDetail">
+        <h2 class="support-detail-title">Bus Service Issues</h2>
+        <div class="support-detail-content">
+            <p>Common bus service issues include:</p>
+            <ul>
+                <li>Delayed buses</li>
+                <li>Missed stops</li>
+                <li>Overcrowding</li>
+                <li>Cleanliness concerns</li>
+                <li>Driver behavior</li>
+            </ul>
+            <p>If you're experiencing any of these issues, please raise a ticket with specific details about the route, bus number, time, and location.</p>
+        </div>
+        <div class="support-detail-back" id="serviceBackButton">Back to Support Options</div>
+    </div>
+    
+    <button class="raise-ticket-button" id="raiseTicketButton">RAISE A TICKET</button>
+    
+    <!-- Ticket Modal -->
+    <div class="modal" id="ticketModal">
+        <div class="modal-content">
+            <h3 class="modal-title">Raise a Support Ticket</h3>
+            <div class="form-group">
+                <label class="form-label" for="ticketCategory">Category</label>
+                <select class="form-select" id="ticketCategory">
+                    <option value="tracking">Tracking a Bus</option>
+                    <option value="service">Bus Service Issues</option>
+                    <option value="app">App Technical Issues</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="ticketSubject">Subject</label>
+                <input type="text" class="form-input" id="ticketSubject" placeholder="Brief description of the issue">
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="ticketDescription">Description</label>
+                <textarea class="form-textarea" id="ticketDescription" placeholder="Please provide details about your issue"></textarea>
+            </div>
+            <div class="modal-buttons">
+                <button class="cancel-button" id="cancelTicketButton">Cancel</button>
+                <button class="submit-button" id="submitTicketButton">Submit</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Search Modal -->
+    <div class="search-modal" id="searchModal">
+        <div class="search-header">
+            <button class="back-button" id="searchBackButton">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M15 18L9 12L15 6" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+            <input type="text" class="search-input" id="searchInput" placeholder="Search for help topics">
+            <button class="search-button" id="clearSearchButton">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M18 6L6 18" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M6 6L18 18" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+        </div>
+        <div class="search-results" id="searchResults">
+            <!-- Search results will be added here dynamically -->
+        </div>
+    </div>
+    
+    <!-- Success Notification -->
+    <div class="success-notification" id="successNotification">
+        Ticket submitted successfully!
+    </div>
+    
+    <script>
+        // DOM Elements
+        const backButton = document.getElementById('backButton');
+        const searchButton = document.getElementById('searchButton');
+        const raiseTicketButton = document.getElementById('raiseTicketButton');
+        const ticketModal = document.getElementById('ticketModal');
+        const cancelTicketButton = document.getElementById('cancelTicketButton');
+        const submitTicketButton = document.getElementById('submitTicketButton');
+        const ticketCategory = document.getElementById('ticketCategory');
+        const ticketSubject = document.getElementById('ticketSubject');
+        const ticketDescription = document.getElementById('ticketDescription');
+        const successNotification = document.getElementById('successNotification');
+        const searchModal = document.getElementById('searchModal');
+        const searchBackButton = document.getElementById('searchBackButton');
+        const searchInput = document.getElementById('searchInput');
+        const clearSearchButton = document.getElementById('clearSearchButton');
+        const searchResults = document.getElementById('searchResults');
+        const supportOptions = document.querySelectorAll('.support-option');
+        const mainContent = document.getElementById('mainContent');
+        const trackingDetail = document.getElementById('trackingDetail');
+        const serviceDetail = document.getElementById('serviceDetail');
+        const trackingBackButton = document.getElementById('trackingBackButton');
+        const serviceBackButton = document.getElementById('serviceBackButton');
+        
+        // Help topics for search
+        const helpTopics = [
+            {
+                title: 'How to track a bus',
+                description: 'Learn how to track your bus in real-time using the app',
+                category: 'tracking'
+            },
+            {
+                title: 'Bus is not showing on map',
+                description: 'Troubleshooting when buses are not visible on the tracking map',
+                category: 'tracking'
+            },
+            {
+                title: 'Reporting a late bus',
+                description: 'How to report when a bus is running behind schedule',
+                category: 'service'
+            },
+            {
+                title: 'Bus cleanliness issues',
+                description: 'How to report cleanliness problems on buses',
+                category: 'service'
+            },
+            {
+                title: 'App crashes when tracking',
+                description: 'Solutions for app stability issues during bus tracking',
+                category: 'app'
+            }
+        ];
+        
+        // Event Listeners
+        backButton.addEventListener('click', goBack);
+        searchButton.addEventListener('click', openSearchModal);
+        raiseTicketButton.addEventListener('click', openTicketModal);
+        cancelTicketButton.addEventListener('click', closeTicketModal);
+        submitTicketButton.addEventListener('click', submitTicket);
+        searchBackButton.addEventListener('click', closeSearchModal);
+        clearSearchButton.addEventListener('click', clearSearch);
+        searchInput.addEventListener('input', performSearch);
+        trackingBackButton.addEventListener('click', showMainContent);
+        serviceBackButton.addEventListener('click', showMainContent);
+        
+        // Add event listeners to support options
+        supportOptions.forEach(option => {
+            option.addEventListener('click', () => {
+                const optionType = option.getAttribute('data-option');
+                showSupportDetail(optionType);
+            });
+        });
+        
+        // Functions
+        function goBack() {
+            // In a real app, this would navigate back
+            // For this demo, we'll just show an alert
+            alert('Going back to previous screen');
+        }
+        
+        function openSearchModal() {
+            searchModal.style.display = 'block';
+            searchInput.focus();
+        }
+        
+        function closeSearchModal() {
+            searchModal.style.display = 'none';
+            searchInput.value = '';
+            searchResults.innerHTML = '';
+        }
+        
+        function clearSearch() {
+            searchInput.value = '';
+            searchResults.innerHTML = '';
+            searchInput.focus();
+        }
+        
+        function performSearch() {
+            const query = searchInput.value.toLowerCase().trim();
+            searchResults.innerHTML = '';
+            
+            if (query.length < 2) return;
+            
+            const filteredTopics = helpTopics.filter(topic => 
+                topic.title.toLowerCase().includes(query) || 
+                topic.description.toLowerCase().includes(query)
+            );
+            
+            if (filteredTopics.length === 0) {
+                searchResults.innerHTML = '<p>No results found. Please try a different search term.</p>';
+                return;
+            }
+            
+            filteredTopics.forEach(topic => {
+                const resultItem = document.createElement('div');
+                resultItem.className = 'search-result-item';
+                
+                const resultTitle = document.createElement('div');
+                resultTitle.className = 'search-result-title';
+                resultTitle.textContent = topic.title;
+                
+                const resultDescription = document.createElement('div');
+                resultDescription.className = 'search-result-description';
+                resultDescription.textContent = topic.description;
+                
+                resultItem.appendChild(resultTitle);
+                resultItem.appendChild(resultDescription);
+                
+                resultItem.addEventListener('click', () => {
+                    closeSearchModal();
+                    showSupportDetail(topic.category);
+                });
+                
+                searchResults.appendChild(resultItem);
+            });
+        }
+        
+        function openTicketModal() {
+            ticketSubject.value = '';
+            ticketDescription.value = '';
+            
+            // Set default category based on active support option
+            const activeOption = document.querySelector('.support-option.active');
+            if (activeOption) {
+                const optionType = activeOption.getAttribute('data-option');
+                ticketCategory.value = optionType;
+            }
+            
+            ticketModal.style.display = 'block';
+        }
+        
+        function closeTicketModal() {
+            ticketModal.style.display = 'none';
+        }
+        
+        function submitTicket() {
+            const category = ticketCategory.value;
+            const subject = ticketSubject.value.trim();
+            const description = ticketDescription.value.trim();
+            
+            if (!subject || !description) {
+                alert('Please fill in all fields');
+                return;
+            }
+            
+            // In a real app, this would submit the ticket to a server
+            // For this demo, we'll just show a success notification
+            
+            closeTicketModal();
+            
+            // Show success notification
+            successNotification.style.display = 'block';
+            
+            // Hide after 3 seconds
+            setTimeout(() => {
+                successNotification.style.display = 'none';
+            }, 3000);
+            
+            // Log the ticket details (for demo purposes)
+            console.log('Ticket submitted:');
+            console.log('Category:', category);
+            console.log('Subject:', subject);
+            console.log('Description:', description);
+        }
+        
+        function showSupportDetail(optionType) {
+            mainContent.style.display = 'none';
+            
+            if (optionType === 'tracking') {
+                trackingDetail.style.display = 'block';
+                serviceDetail.style.display = 'none';
+            } else if (optionType === 'service') {
+                trackingDetail.style.display = 'none';
+                serviceDetail.style.display = 'block';
+            }
+            
+            // Update active state in the options
+            supportOptions.forEach(option => {
+                if (option.getAttribute('data-option') === optionType) {
+                    option.classList.add('active');
+                } else {
+                    option.classList.remove('active');
+                }
+            });
+        }
+        
+        function showMainContent() {
+            mainContent.style.display = 'flex';
+            trackingDetail.style.display = 'none';
+            serviceDetail.style.display = 'none';
+        }
+    </script>
+</body>
+</html>

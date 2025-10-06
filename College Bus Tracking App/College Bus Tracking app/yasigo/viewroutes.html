@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bus Route Search</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+        }
+        
+        body {
+            background-color: #fff;
+            max-width: 400px;
+            margin: 0 auto;
+            border-left: 1px solid #e0e0e0;
+            border-right: 1px solid #e0e0e0;
+            min-height: 100vh;
+        }
+        
+        .header {
+            display: flex;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+        }
+        
+        .menu-icon {
+            font-size: 24px;
+            color: #000;
+            margin-right: 15px;
+        }
+        
+        .title {
+            font-size: 20px;
+            font-weight: 500;
+            flex-grow: 1;
+            text-align: center;
+            margin-right: 24px; /* To balance the menu icon */
+        }
+        
+        .search-container {
+            padding: 0 20px;
+            margin-bottom: 15px;
+        }
+        
+        .search-box {
+            display: flex;
+            align-items: center;
+            background-color: #f0f0f0;
+            border-radius: 25px;
+            padding: 12px 15px;
+        }
+        
+        .search-icon {
+            color: #777;
+            margin-right: 10px;
+        }
+        
+        .search-input {
+            border: none;
+            background: transparent;
+            outline: none;
+            font-size: 16px;
+            width: 100%;
+            color: #555;
+        }
+        
+        .search-input::placeholder {
+            color: #999;
+        }
+        
+        .options-container {
+            padding: 0 20px;
+        }
+        
+        .option-button {
+            display: flex;
+            align-items: center;
+            padding: 15px 0;
+            border: none;
+            text-decoration: none;
+            background: transparent;
+            width: 100%;
+            text-align: left;
+            cursor: pointer;
+        }
+        
+        .option-icon {
+            width: 24px;
+            margin-right: 15px;
+            color: #000;
+        }
+        
+        .option-text {
+            font-size: 16px;
+            color: #000;
+        }
+
+        /* New styles for route results */
+        .route-results {
+            padding: 0 20px;
+            margin-top: 20px;
+        }
+
+        .route-item {
+            display: flex;
+            padding: 15px;
+            background-color: #f5f5f5;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            align-items: center;
+        }
+
+        .route-number {
+            font-weight: 600;
+            margin-right: 15px;
+            min-width: 40px;
+        }
+
+        .route-destination {
+            color: #333;
+        }
+
+        .back-button {
+            display: flex;
+            align-items: center;
+            padding: 10px 20px;
+            margin: 20px;
+            background-color: #f0f0f0;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+
+        .back-icon {
+            margin-right: 10px;
+        }
+
+        .no-results {
+            text-align: center;
+            color: #777;
+            padding: 20px 0;
+            font-size: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header"><a href="account.html">
+        <i class="fas fa-bars menu-icon"></i></a>
+        <div class="title">Search Location</div>
+    </div>
+    
+    <div class="search-container">
+        <div class="search-box">
+            <i class="fas fa-search search-icon"></i>
+            <input type="text" class="search-input" placeholder="Enter Bus Number" id="route-search">
+        </div>
+    </div>
+    
+    <div class="options-container"><a href="location.html">
+        <button class="option-button" id="location-btn">
+            <i class="fas fa-map-marker-alt option-icon"></i>
+            <span class="option-text">Use My Current Location</span>
+        </button></a>
+        
+        <a href="routes.html">
+            <button class="option-button" id="route-btn">
+                <i class="fas fa-bus option-icon"></i>
+                <span class="option-text">View Route List</span>
+            </button>
+        </a>
+    </div>
+
+    <!-- New section for displaying route results -->
+    <div class="route-results" id="route-results">
+        <!-- Results will be displayed here -->
+    </div>
+
+    <script>
+        // Route data based on the provided image
+        const busRoutes = [
+            { number: "R1", destination: "MINJUR" },
+            { number: "R2", destination: "PORUR" },
+            { number: "R3", destination: "POONAMALLEE" },
+            { number: "R4", destination: "THIRUVALLUR" },
+            { number: "R5", destination: "REDHILS" },
+            { number: "R6", destination: "KOOVATHUR" },
+            { number: "R7", destination: "CHENGALPATTU" },
+            { number: "R8", destination: "MADURAVOYAL" },
+            { number: "R9", destination: "MANALI" },
+            { number: "R10", destination: "PERAMBUR" },
+            { number: "R12", destination: "KOYAMBEDU" },
+            { number: "R11", destination: "ENNORE" },
+            { number: "R13", destination: "THIRUVANIMIYUR" },
+            { number: "R14", destination: "VELACHERY" },
+            { number: "R15", destination: "SRIPPERUMBUDUR" },
+            { number: "R16", destination: "CHROMPET" },
+            { number: "R17", destination: "LITTLEMOUNT" },
+            { number: "R18", destination: "THIRUVAMIYUR" },
+            { number: "R19", destination: "ASHOKPILLAR" },
+            { number: "R20", destination: "SRITOOLS" },
+            { number: "R21", destination: "VALLAM" },
+            { number: "R22", destination: "CHEPAUK" },
+            { number: "R23", destination: "KOYAPETTAH" },
+            { number: "R24", destination: "SAIDAPET" },
+            { number: "R25", destination: "MUDICHUR" },
+            { number: "R26", destination: "AKKARAI" }
+        ];
+
+        // Function to search routes
+        function searchRoutes(query) {
+            if (!query) {
+                return [];
+            }
+            
+            query = query.toLowerCase().trim();
+            return busRoutes.filter(route => 
+                route.number.toLowerCase().includes(query) ||
+                route.destination.toLowerCase().includes(query)
+            );
+        }
+
+        // Function to display route results
+        function displayRouteResults(routes) {
+            const resultsContainer = document.getElementById('route-results');
+            resultsContainer.innerHTML = '';
+
+            if (routes.length === 0) {
+                resultsContainer.innerHTML = '<div class="no-results">No routes found. Try a different search.</div>';
+                return;
+            }
+
+            routes.forEach(route => {
+                const routeItem = document.createElement('div');
+                routeItem.className = 'route-item';
+                
+                routeItem.innerHTML = `
+                    <div class="route-number">${route.number}</div>
+                    <div class="route-destination">${route.destination}</div>
+                `;
+                
+                resultsContainer.appendChild(routeItem);
+            });
+        }
+
+        // Add event listener for search input
+        document.getElementById('route-search').addEventListener('input', function(e) {
+            const query = e.target.value;
+            const results = searchRoutes(query);
+            displayRouteResults(results);
+        });
+
+        // Add event listeners for the buttons
+        document.getElementById('location-btn').addEventListener('click', function() {
+            // In a real app, this would request geolocation access
+            alert('Requesting location access...');
+        });
+        
+        // Clear the search results when clicking on route list button
+        document.getElementById('route-btn').addEventListener('click', function() {
+            document.getElementById('route-results').innerHTML = '';
+        });
+    </script>
+</body>
+</html>

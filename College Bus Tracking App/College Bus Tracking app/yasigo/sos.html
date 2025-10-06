@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOS Alert System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+        }
+        
+        body {
+            background-color: white;
+            max-width: 450px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            background-color: #e0e0e0;
+        }
+        
+        .back-button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            margin-right: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .title {
+            font-size: 18px;
+            font-weight: 500;
+            color: #1a1a1a;
+        }
+        
+        .description {
+            padding: 15px;
+            font-size: 14px;
+            color: #555;
+            line-height: 1.4;
+        }
+        
+        .section {
+            padding: 15px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .section-title {
+            font-size: 16px;
+            font-weight: 500;
+            color: #1a1a1a;
+        }
+        
+        .edit-button {
+            background: none;
+            border: none;
+            color: #555;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        
+        .add-contact-button {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background-color: #e6f7ff;
+            border: 1px solid #1890ff;
+            border-radius: 4px;
+            color: #1890ff;
+            font-size: 14px;
+            text-align: center;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        
+        .contact-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .contact-item:last-child {
+            border-bottom: none;
+        }
+        
+        .contact-name {
+            font-size: 14px;
+            color: #1a1a1a;
+        }
+        
+        .delete-button {
+            background: none;
+            border: none;
+            color: #ff4d4f;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        
+        .send-alert-button {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background-color: #ff5722;
+            border: none;
+            color: white;
+            font-size: 16px;
+            font-weight: 500;
+            text-align: center;
+            cursor: pointer;
+            position: fixed;
+            bottom: 0;
+            max-width: 450px;
+        }
+        
+        .message-content {
+            padding: 10px;
+            background-color: #f5f5f5;
+            border-radius: 4px;
+            font-size: 14px;
+            color: #555;
+            margin-top: 5px;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 100;
+        }
+        
+        .modal-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            width: 80%;
+            max-width: 400px;
+        }
+        
+        .modal-title {
+            font-size: 18px;
+            font-weight: 500;
+            margin-bottom: 15px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 14px;
+            color: #555;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #d9d9d9;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        
+        .form-textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #d9d9d9;
+            border-radius: 4px;
+            font-size: 14px;
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        .modal-buttons {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .cancel-button {
+            padding: 8px 15px;
+            background-color: white;
+            border: 1px solid #d9d9d9;
+            border-radius: 4px;
+            color: #555;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        
+        .save-button {
+            padding: 8px 15px;
+            background-color: #1890ff;
+            border: none;
+            border-radius: 4px;
+            color: white;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        
+        .alert-sent {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #52c41a;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 4px;
+            font-size: 14px;
+            z-index: 200;
+            display: none;
+        }
+        
+        .content-wrapper {
+            padding-bottom: 60px; /* Space for the fixed button */
+        }
+    </style>
+</head>
+<body>
+    <div class="header"><a href="account.html">
+        <button class="back-button" id="backButton">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M15 18L9 12L15 6" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </button></a>
+        <h1 class="title">Add Contact</h1>
+    </div>
+    
+    <div class="content-wrapper">
+        <p class="description">SMS will be automatically send to these contacts whenever an alert is triggered.</p>
+        
+        <div class="section">
+            <div class="section-header">
+                <h2 class="section-title">Message</h2>
+                <button class="edit-button" id="editMessageButton">Edit</button>
+            </div>
+            <div class="message-content" id="messagePreview">
+                I need help! This is an emergency. My current location is: [Location will be included when alert is sent]
+            </div>
+        </div>
+        
+        <div class="section">
+            <div class="section-header">
+                <h2 class="section-title">Contact</h2>
+            </div>
+            <div id="contactsList">
+                <!-- Contact items will be added here dynamically -->
+            </div>
+            <button class="add-contact-button" id="addContactButton">+ Add contact</button>
+        </div>
+    </div>
+    
+    <button class="send-alert-button" id="sendAlertButton">SEND ALERT</button>
+    
+    <!-- Add Contact Modal -->
+    <div class="modal" id="contactModal">
+        <div class="modal-content">
+            <h3 class="modal-title">Add Contact</h3>
+            <div class="form-group">
+                <label class="form-label" for="contactName">Name</label>
+                <input type="text" class="form-input" id="contactName" placeholder="Enter contact name">
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="contactPhone">Phone Number</label>
+                <input type="tel" class="form-input" id="contactPhone" placeholder="Enter phone number">
+            </div>
+            <div class="modal-buttons">
+                <button class="cancel-button" id="cancelContactButton">Cancel</button>
+                <button class="save-button" id="saveContactButton">Save</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Edit Message Modal -->
+    <div class="modal" id="messageModal">
+        <div class="modal-content">
+            <h3 class="modal-title">Edit Emergency Message</h3>
+            <div class="form-group">
+                <label class="form-label" for="messageText">Message</label>
+                <textarea class="form-textarea" id="messageText" placeholder="Enter emergency message"></textarea>
+            </div>
+            <div class="modal-buttons">
+                <button class="cancel-button" id="cancelMessageButton">Cancel</button>
+                <button class="save-button" id="saveMessageButton">Save</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Alert Sent Notification -->
+    <div class="alert-sent" id="alertSent">
+        Alert sent successfully!
+    </div>
+    
+    <script>
+        // DOM Elements
+        const backButton = document.getElementById('backButton');
+        const addContactButton = document.getElementById('addContactButton');
+        const contactsList = document.getElementById('contactsList');
+        const contactModal = document.getElementById('contactModal');
+        const cancelContactButton = document.getElementById('cancelContactButton');
+        const saveContactButton = document.getElementById('saveContactButton');
+        const contactName = document.getElementById('contactName');
+        const contactPhone = document.getElementById('contactPhone');
+        const editMessageButton = document.getElementById('editMessageButton');
+        const messageModal = document.getElementById('messageModal');
+        const cancelMessageButton = document.getElementById('cancelMessageButton');
+        const saveMessageButton = document.getElementById('saveMessageButton');
+        const messageText = document.getElementById('messageText');
+        const messagePreview = document.getElementById('messagePreview');
+        const sendAlertButton = document.getElementById('sendAlertButton');
+        const alertSent = document.getElementById('alertSent');
+        
+        // Initial message
+        let emergencyMessage = "I need help! This is an emergency. My current location is: [Location will be included when alert is sent]";
+        messageText.value = emergencyMessage;
+        
+        // Contacts array
+        let contacts = [];
+        
+        // Event Listeners
+        backButton.addEventListener('click', goBack);
+        addContactButton.addEventListener('click', openContactModal);
+        cancelContactButton.addEventListener('click', closeContactModal);
+        saveContactButton.addEventListener('click', saveContact);
+        editMessageButton.addEventListener('click', openMessageModal);
+        cancelMessageButton.addEventListener('click', closeMessageModal);
+        saveMessageButton.addEventListener('click', saveMessage);
+        sendAlertButton.addEventListener('click', sendAlert);
+        
+        // Functions
+        function goBack() {
+            // In a real app, this would navigate back
+            // For this demo, we'll just show an alert
+            alert('Going back to previous screen');
+        }
+        
+        function openContactModal() {
+            contactName.value = '';
+            contactPhone.value = '';
+            contactModal.style.display = 'block';
+        }
+        
+        function closeContactModal() {
+            contactModal.style.display = 'none';
+        }
+        
+        function saveContact() {
+            const name = contactName.value.trim();
+            const phone = contactPhone.value.trim();
+            
+            if (name && phone) {
+                contacts.push({ name, phone });
+                renderContacts();
+                closeContactModal();
+            } else {
+                alert('Please enter both name and phone number');
+            }
+        }
+        
+        function renderContacts() {
+            contactsList.innerHTML = '';
+            
+            if (contacts.length === 0) {
+                return;
+            }
+            
+            contacts.forEach((contact, index) => {
+                const contactItem = document.createElement('div');
+                contactItem.className = 'contact-item';
+                
+                const contactNameElement = document.createElement('div');
+                contactNameElement.className = 'contact-name';
+                contactNameElement.textContent = `${contact.name} (${contact.phone})`;
+                
+                const deleteButton = document.createElement('button');
+                deleteButton.className = 'delete-button';
+                deleteButton.textContent = 'Delete';
+                deleteButton.addEventListener('click', () => deleteContact(index));
+                
+                contactItem.appendChild(contactNameElement);
+                contactItem.appendChild(deleteButton);
+                
+                contactsList.appendChild(contactItem);
+            });
+        }
+        
+        function deleteContact(index) {
+            contacts.splice(index, 1);
+            renderContacts();
+        }
+        
+        function openMessageModal() {
+            messageText.value = emergencyMessage;
+            messageModal.style.display = 'block';
+        }
+        
+        function closeMessageModal() {
+            messageModal.style.display = 'none';
+        }
+        
+        function saveMessage() {
+            const message = messageText.value.trim();
+            
+            if (message) {
+                emergencyMessage = message;
+                messagePreview.textContent = emergencyMessage;
+                closeMessageModal();
+            } else {
+                alert('Please enter an emergency message');
+            }
+        }
+        
+        function sendAlert() {
+            if (contacts.length === 0) {
+                alert('Please add at least one contact before sending an alert');
+                return;
+            }
+            
+            // In a real app, this would send SMS to contacts
+            // For this demo, we'll just show a success notification
+            
+            // Show alert sent notification
+            alertSent.style.display = 'block';
+            
+            // Hide after 3 seconds
+            setTimeout(() => {
+                alertSent.style.display = 'none';
+            }, 3000);
+            
+            // Log the alert details (for demo purposes)
+            console.log('Alert sent!');
+            console.log('Message:', emergencyMessage);
+            console.log('Contacts:', contacts);
+        }
+    </script>
+</body>
+</html>

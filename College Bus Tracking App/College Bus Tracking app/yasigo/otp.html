@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobile Verification</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #ffffff;
+        }
+        
+        .container {
+            max-width: 400px;
+            margin: 0 auto;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: #333;
+        }
+        
+        .input-container {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+        
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+        
+        input:focus {
+            outline: none;
+            border-color: #aaa;
+        }
+        
+        .generate-otp {
+            position: absolute;
+            right: 10px;
+            color: #0066cc;
+            font-size: 12px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #f5f5f5;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+            cursor: pointer;
+            margin-bottom: 10px;
+        }
+        
+        button:hover {
+            background-color: #e5e5e5;
+        }
+        
+        .login-btn {
+            background-color: #f5f5f5;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="form-group">
+            <label for="mobile">Enter Your Mobile Number</label>
+            <div class="input-container">
+                <input type="tel" id="mobile" placeholder="+91">
+                <a href="#" class="generate-otp" id="generateOtp">Generate OTP</a>
+            </div>
+        </div>
+        
+        <div class="form-group">
+            <label for="otp">Enter the OTP</label>
+            <div class="input-container">
+                <input type="text" id="otp" placeholder="">
+            </div>
+        </div>
+        
+        <button id="verifyBtn">Verify</button>
+       <a href="viewroutes.html"><button id="loginBtn" class="login-btn">Login</button></a>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileInput = document.getElementById('mobile');
+            const otpInput = document.getElementById('otp');
+            const generateOtpBtn = document.getElementById('generateOtp');
+            const verifyBtn = document.getElementById('verifyBtn');
+            const loginBtn = document.getElementById('loginBtn');
+            
+            // Generate OTP functionality
+            generateOtpBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                const mobileNumber = mobileInput.value.trim();
+                if (!mobileNumber) {
+                    alert('Please enter a mobile number');
+                    return;
+                }
+                
+                // In a real application, you would send an API request to generate and send an OTP
+                // For demo purposes, we'll just show an alert
+                alert('OTP sent to ' + mobileNumber);
+                
+                // Generate a random 6-digit OTP for demo purposes
+                const randomOTP = Math.floor(100000 + Math.random() * 900000);
+                console.log('Demo OTP: ' + randomOTP); // For testing purposes
+            });
+            
+            // Verify OTP functionality
+            verifyBtn.addEventListener('click', function() {
+                const mobileNumber = mobileInput.value.trim();
+                const otp = otpInput.value.trim();
+                
+                if (!mobileNumber) {
+                    alert('Please enter a mobile number');
+                    return;
+                }
+                
+                if (!otp) {
+                    alert('Please enter the OTP');
+                    return;
+                }
+                
+                // In a real application, you would verify the OTP with your backend
+                // For demo purposes, we'll just show an alert
+                alert('OTP verification successful!');
+            });
+            
+            // Login functionality
+            loginBtn.addEventListener('click', function() {
+                const mobileNumber = mobileInput.value.trim();
+                const otp = otpInput.value.trim();
+                
+                if (!mobileNumber) {
+                    alert('Please enter a mobile number');
+                    return;
+                }
+                
+                if (!otp) {
+                    alert('Please enter the OTP');
+                    return;
+                }
+                
+                // In a real application, you would handle login after OTP verification
+                // For demo purposes, we'll just show an alert
+                alert('Login successful!');
+                // Redirect to dashboard or home page after successful login
+                // window.location.href = 'dashboard.html';
+            });
+        });
+    </script>
+</body>
+</html>
